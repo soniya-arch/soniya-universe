@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <path d="M50 4 L92 20 V52 Q92 82 50 97 Q8 82 8 52 V20 Z" fill="#c8102e" stroke="#f3ede2" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M50 13 L83 26 V52 Q83 75 50 87 Q17 75 17 52 V26 Z" fill="#120a0b"/>
+  <text x="50" y="66" text-anchor="middle" font-size="38" font-weight="900" font-family="Impact, Arial Black, sans-serif" fill="#f3ede2">SM</text>
+</svg>

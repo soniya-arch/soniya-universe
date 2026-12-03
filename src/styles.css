@@ -1,0 +1,596 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --font-display: "Bangers", "Impact", system-ui, sans-serif;
+  --font-condensed: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-sans: "Barlow", system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-ink: var(--ink);
+  --color-crimson-glow: var(--crimson-glow);
+  --color-burgundy: var(--burgundy);
+  --color-smoke: var(--smoke);
+  --color-silver: var(--silver);
+  --color-paper: var(--paper);
+}
+
+/* The site is a single dark comic-book theme: :root holds the only palette. */
+:root {
+  color-scheme: dark;
+  --radius: 0.375rem;
+  --ink: oklch(0.09 0.01 15);
+  --paper: oklch(0.95 0.015 80);
+  --silver: oklch(0.8 0.012 250);
+  --crimson-glow: oklch(0.66 0.24 25);
+  --burgundy: oklch(0.3 0.1 15);
+  --smoke: oklch(0.38 0.09 315);
+
+  --background: oklch(0.13 0.012 15);
+  --foreground: var(--paper);
+  --card: oklch(0.18 0.014 15);
+  --card-foreground: var(--paper);
+  --popover: oklch(0.16 0.014 15);
+  --popover-foreground: var(--paper);
+  --primary: oklch(0.56 0.22 25);
+  --primary-foreground: oklch(0.98 0.01 80);
+  --secondary: var(--burgundy);
+  --secondary-foreground: var(--paper);
+  --muted: oklch(0.22 0.012 15);
+  --muted-foreground: oklch(0.76 0.015 60);
+  --accent: var(--smoke);
+  --accent-foreground: var(--paper);
+  --destructive: oklch(0.7 0.19 22);
+  --destructive-foreground: oklch(0.98 0.01 80);
+  --border: oklch(0.34 0.025 15);
+  --input: oklch(0.38 0.025 15);
+  --ring: var(--crimson-glow);
+  --chart-1: var(--primary);
+  --chart-2: var(--smoke);
+  --chart-3: var(--silver);
+  --chart-4: var(--burgundy);
+  --chart-5: var(--crimson-glow);
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--paper);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--muted);
+  --sidebar-accent-foreground: var(--paper);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+
+  /* Colours of the little hero drawings */
+  --hero-red: oklch(0.58 0.22 27);
+  --hero-blue: oklch(0.45 0.16 262);
+  --hero-navy: oklch(0.32 0.07 262);
+  --hero-gold: oklch(0.82 0.16 88);
+  --hero-yellow: oklch(0.88 0.17 98);
+  --hero-green: oklch(0.7 0.19 142);
+  --hero-leaf: oklch(0.78 0.2 135);
+  --hero-purple: oklch(0.45 0.16 305);
+  --hero-skin: oklch(0.86 0.07 60);
+  --hero-wood: oklch(0.55 0.08 60);
+  --hero-wood-dark: oklch(0.42 0.07 55);
+  --hero-steel: oklch(0.78 0.02 250);
+  --hero-white: oklch(0.98 0.005 90);
+  --hero-cyan: oklch(0.88 0.11 205);
+  --hero-orange: oklch(0.76 0.18 60);
+  --hero-blush: oklch(0.75 0.14 15);
+
+  --shadow-panel: 6px 6px 0 0 var(--primary);
+  --shadow-glow: 0 0 28px -4px color-mix(in oklab, var(--crimson-glow) 70%, transparent);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+}
+
+/* ---------- Comic building blocks ---------- */
+
+@utility halftone {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in oklab, var(--primary) 45%, transparent) 1.2px,
+    transparent 1.7px
+  );
+  background-size: 11px 11px;
+}
+
+@utility halftone-light {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in oklab, var(--paper) 22%, transparent) 1px,
+    transparent 1.5px
+  );
+  background-size: 9px 9px;
+}
+
+@utility comic-panel {
+  position: relative;
+  border: 3px solid var(--paper);
+  background-color: var(--card);
+  box-shadow: var(--shadow-panel);
+  border-radius: 2px;
+}
+
+@utility comic-title {
+  font-family: var(--font-display);
+  letter-spacing: 0.04em;
+  line-height: 0.95;
+  text-shadow:
+    3px 3px 0 var(--ink),
+    6px 6px 0 color-mix(in oklab, var(--primary) 80%, transparent);
+}
+
+@utility comic-label {
+  font-family: var(--font-condensed);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+@utility btn-comic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.4rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
+  color: var(--primary-foreground);
+  background-color: var(--primary);
+  border: 3px solid var(--ink);
+  border-radius: 2px;
+  box-shadow: 4px 4px 0 0 var(--paper);
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    background-color 0.18s ease;
+  &:hover,
+  &:focus-visible {
+    transform: translate(-2px, -2px);
+    background-color: var(--crimson-glow);
+    box-shadow:
+      6px 6px 0 0 var(--paper),
+      var(--shadow-glow);
+  }
+  &:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 0 var(--paper);
+  }
+}
+
+@utility btn-comic-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.4rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
+  color: var(--paper);
+  background-color: color-mix(in oklab, var(--ink) 70%, transparent);
+  border: 3px solid var(--paper);
+  border-radius: 2px;
+  box-shadow: 4px 4px 0 0 var(--primary);
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+  &:hover,
+  &:focus-visible {
+    transform: translate(-2px, -2px);
+    box-shadow:
+      6px 6px 0 0 var(--primary),
+      var(--shadow-glow);
+  }
+  &:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 0 var(--primary);
+  }
+}
+
+@utility nav-underline {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 3px;
+    background-color: var(--primary);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+  }
+  &:hover::after,
+  &:focus-visible::after,
+  &[data-status="active"]::after {
+    transform: scaleX(1);
+  }
+}
+
+@utility tilt-card {
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+  transform-style: preserve-3d;
+  &:hover,
+  &:focus-visible {
+    transform: perspective(900px) rotateY(-9deg) rotateX(5deg) translateY(-6px);
+    box-shadow:
+      10px 12px 0 0 var(--primary),
+      var(--shadow-glow);
+  }
+}
+
+/* ---------- Motion ---------- */
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(3deg);
+  }
+}
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+}
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(-7deg) translateY(0);
+  }
+  25% {
+    transform: rotate(6deg) translateY(-5px);
+  }
+  50% {
+    transform: rotate(-4deg) translateY(0);
+  }
+  75% {
+    transform: rotate(7deg) translateY(-5px);
+  }
+}
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+@keyframes stomp {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  45% {
+    transform: translateY(-10px) scale(1.03);
+  }
+  60% {
+    transform: translateY(0) scale(1.05, 0.95);
+  }
+}
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scaleY(0.7);
+  }
+}
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.55;
+    filter: drop-shadow(0 0 4px var(--crimson-glow));
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 16px var(--crimson-glow));
+  }
+}
+@keyframes emblem-glow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 6px color-mix(in oklab, var(--crimson-glow) 60%, transparent));
+  }
+  50% {
+    filter: drop-shadow(0 0 22px var(--crimson-glow));
+  }
+}
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes drift {
+  0% {
+    transform: translate3d(-8%, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(8%, -4%, 0) scale(1.15);
+  }
+  100% {
+    transform: translate3d(-8%, 0, 0) scale(1);
+  }
+}
+@keyframes rise {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-105vh) translateX(30px);
+    opacity: 0;
+  }
+}
+@keyframes light-sweep {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.12);
+  }
+}
+@keyframes letter-in {
+  0% {
+    opacity: 0;
+    transform: translateY(40px) rotate(-8deg) scale(1.4);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-4px) rotate(2deg) scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes bars {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+@keyframes dash {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+@keyframes blink {
+  0%,
+  60%,
+  100% {
+    opacity: 1;
+  }
+  70%,
+  90% {
+    opacity: 0.1;
+  }
+}
+@keyframes pop {
+  0% {
+    transform: scale(0) rotate(-20deg);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.15) rotate(4deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(-6deg);
+    opacity: 1;
+  }
+}
+
+@utility anim-float {
+  animation: float 4.5s ease-in-out infinite;
+}
+@utility anim-sway {
+  animation: sway 4s ease-in-out infinite;
+  transform-origin: top center;
+}
+@utility anim-wiggle {
+  animation: wiggle 2.4s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+@utility anim-bob {
+  animation: bob 3s ease-in-out infinite;
+}
+@utility anim-stomp {
+  animation: stomp 2.6s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+@utility anim-flicker {
+  animation: flicker 0.35s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: top center;
+}
+@utility anim-pulse-glow {
+  animation: pulse-glow 2.2s ease-in-out infinite;
+}
+@utility anim-emblem {
+  animation: emblem-glow 3s ease-in-out infinite;
+}
+@utility anim-spin-slow {
+  animation: spin-slow 9s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@utility anim-twinkle {
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+@utility anim-drift {
+  animation: drift 26s ease-in-out infinite;
+}
+@utility anim-rise {
+  animation: rise 14s linear infinite;
+}
+@utility anim-light {
+  animation: light-sweep 7s ease-in-out infinite;
+}
+@utility anim-letter {
+  animation: letter-in 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  display: inline-block;
+}
+@utility anim-fade-up {
+  animation: fade-up 0.8s ease-out both;
+}
+@utility anim-bars {
+  animation: bars 0.9s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: bottom center;
+}
+@utility anim-dash {
+  animation: dash 1.6s linear infinite;
+}
+@utility anim-blink {
+  animation: blink 1.6s steps(1) infinite;
+}
+@utility anim-pop {
+  animation: pop 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.4) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes orbit {
+  to {
+    offset-distance: 100%;
+  }
+}
+@utility anim-orbit {
+  offset-path: path("M 20 150 A 130 60 0 1 1 280 150 A 130 60 0 1 1 20 150");
+  offset-rotate: auto 45deg;
+  animation: orbit 12s linear infinite;
+}
